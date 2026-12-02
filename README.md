@@ -1,4 +1,4 @@
-# [Project Title]
+# [Countries and their populations]
 
 Phase 1: Core Program
 
