@@ -18,7 +18,7 @@ Add a command-line interface that lets users interact with the data in real time
 
 ## API
 
-This project uses the [REST Countries](https://restcountries.com/v3.1/all) API.
+This project uses the [REST Countries](https://api.restcountries.com/countries/v5) API.
 
 ## Installation
 
