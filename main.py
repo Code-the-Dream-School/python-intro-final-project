@@ -1,37 +1,35 @@
+
 import requests
+import os
 
-API_URL = "https://your-api-url-here.com"  # Replace with your chosen API endpoint
 
+def fetch_countries():
+    """Fetch country data from the REST Countries API."""
 
-def fetch_data():
-    """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
-    try:
-        response = requests.get(API_URL)
-        response.raise_for_status()
-        return response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Error: could not fetch data. {e}")
+    api_key = os.environ.get("rcs_key")
+
+    if not api_key:
+        print("Error: API key not found.")
         return []
 
+    url = "https://api.restcountries.com/countries/v5"
 
-def process_data(data):
-    """Extract and transform the fields you need. Returns a list of dictionaries."""
-    pass
+    headers = {
+        "Authorization": f"Bearer {api_key}"
+    }
 
+    try:
+        response = requests.get(url, headers=headers, timeout=10)
+        response.raise_for_status()
 
-def display_results(results):
-    """Print results to the terminal in a readable format."""
-    pass
+        data = response.json()
 
+        return data["data"]["objects"]
 
-def main():
-    data = fetch_data()
-    if not data:
-        return
+    except requests.exceptions.RequestException as error:
+        print(f"Connection error: {error}")
+        return []
 
-    records = process_data(data)
-    display_results(records)
-
-
-if __name__ == "__main__":
-    main()
+    except (ValueError, KeyError, TypeError) as error:
+        print(f"Error processing data: {error}")
+        return []
