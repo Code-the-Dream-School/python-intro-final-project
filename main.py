@@ -2,7 +2,6 @@
 
 import requests
 import os
-import json 
 
 api_url = "https://api.restcountries.com/countries/v5"
 api_key = os.environ.get("rcs_key")
@@ -16,7 +15,7 @@ def fetch_data():
         "limit": 100,
     }
     try: 
-        response = requests.get(api_url, headers=headers, params=params)
+        response = requests.get(api_url, headers=headers, params=params, timeout=10)
         response.raise_for_status()
         return response.json()
     except requests.RequestException as e:
