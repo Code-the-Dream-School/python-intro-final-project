@@ -10,17 +10,28 @@ api_key = os.environ.get("rcs_key")
 
 def fetch_data():
     headers = {"Authorization": f"Bearer {api_key}"}
-    params = {
-        "response_fields": "names.common,capitals,region,population,area",
-        "limit": 100,
-    }
-    try: 
-        response = requests.get(api_url, headers=headers, params=params, timeout=10)
-        response.raise_for_status()
-        return response.json()
-    except requests.RequestException as e:
-        print(f"Error fetching data: {e}")
-        return {"data": {"objects": []}}
+    records = []
+    offset = 0
+    more = True
+
+    try:
+        while more:
+            params = {
+                "response_fields": "names.common,capitals,region,population,area",
+                "limit": 100,
+                "offset": offset,
+            }
+            response = requests.get(api_url, headers=headers, params=params, timeout=10)
+            response.raise_for_status()
+            page = response.json()["data"]
+            records.extend(page["objects"])
+            more = page["meta"]["more"]
+            offset += 100
+    except requests.exceptions.RequestException as e:
+        print(f"Error: could not fetch data. {e}")
+        return []
+
+    return records
 
 """check the value and return a default message if it's None or empty."""
 def check_value(value):
@@ -40,7 +51,7 @@ def check_value(value):
 
 """Process the raw data and extract relevant information."""
 def process_data(data):
-    country_list = data["data"]["objects"]
+    country_list = data
     cleaned_countries = []
 
     keys = ["name", "capital", "region", "population", "area"]
@@ -74,7 +85,9 @@ if __name__ == "__main__":
     cleaned_countries = main()
 
 
-#test the code
+
+
+#This is a test of the main function to ensure that the data is being fetched and processed correctly.
     print(len(cleaned_countries))
     print(type(cleaned_countries))
     for country in cleaned_countries:
@@ -84,3 +97,32 @@ if __name__ == "__main__":
         print(f"  Population: {country['population']}")
         print(f"  Area: {country['area']['miles']} miles")
         print("-" * 30)
+
+    
+# This is the actual code for Explore the World, which is a simple command-line interface for exploring country data.
+def print_pretty_border(text):
+    padding = 4
+    width = len(text) + padding
+
+    print("╔" + "═" * width + "╗")
+    print("║  " + text + "  ║")
+    print("╚" + "═" * width + "╝")
+
+
+def explore():
+    print_pretty_border("Explore the World")
+
+    print("1. Search for a country by name: ")
+    print("2. Filter by region: (example: Africa, Asia, Europe")
+    print("3. View all countries")
+
+    choice = input("Please enter your choice: ")
+    return choice
+
+
+if __name__ == "__main__":
+    cleaned_countries = main()
+
+    print(len(cleaned_countries))
+
+    choice = explore()
