@@ -1,5 +1,6 @@
 import requests
 import os
+import json 
 
 api_url = "https://api.restcountries.com/countries/v5"
 api_key = os.environ.get("rcs_key")
@@ -16,5 +17,10 @@ def fetch_data():
 def main():
     data = fetch_data()
     print(data)
+    return data 
 if __name__ == "__main__":
-    main()
+    countries= main()
+    
+    country_list = countries["data"]["objects"]
+    for c in country_list: 
+        print(c["names"]["common"])
