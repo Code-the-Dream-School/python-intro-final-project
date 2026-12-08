@@ -4,7 +4,7 @@ A brief one- or two-sentence description of what this program does.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the API key as an environment variable named rcs_key in PowerShell via os.environment.get(“rcs_key”) in Python
 
 ## Installation
 

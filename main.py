@@ -1,3 +1,5 @@
+"""import the necessary libraries"""
+
 import requests
 import os
 import json 
@@ -17,6 +19,7 @@ def fetch_data():
     response.raise_for_status()
     return response.json()
 
+"""Process the raw data and extract relevant information."""
 def process_data(data):
     country_list = data["data"]["objects"]
     cleaned_countries = []
@@ -41,16 +44,17 @@ def process_data(data):
 
     return cleaned_countries
 
-
+"""Main function to fetch and process country data."""
 def main():
     raw_data = fetch_data()
     cleaned_countries = process_data(raw_data)
     return cleaned_countries
 
-
 if __name__ == "__main__":
     cleaned_countries = main()
 
+
+"""test the code"""
     print(len(cleaned_countries))
     print(cleaned_countries[0])
     print(type(cleaned_countries))
