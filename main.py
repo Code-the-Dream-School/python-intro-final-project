@@ -26,6 +26,15 @@ def fetch_data():
 def check_value(value):
     if value is None or value == "":
         return "Not available"
+
+    elif isinstance(value, dict):
+        return {
+            key: check_value(nested_value)
+            for key, nested_value in value.items()
+        }
+    elif isinstance(value, list):
+        return [check_value(item) for item in value]
+
     else:
         return value
 
