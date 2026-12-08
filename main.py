@@ -22,6 +22,13 @@ def fetch_data():
         print(f"Error fetching data: {e}")
         return {"data": {"objects": []}}
 
+"""check the value and return a default message if it's None or empty."""
+def check_value(value):
+    if value is None or value == "":
+        return "Not available"
+    else:
+        return value
+
 """Process the raw data and extract relevant information."""
 def process_data(data):
     country_list = data["data"]["objects"]
@@ -42,6 +49,7 @@ def process_data(data):
             c.get("population"),
             c.get("area")
         ]
+        values = [check_value(value) for value in values]
 
         cleaned_countries.append(dict(zip(keys, values)))
 
