@@ -1,3 +1,5 @@
+
+
 import requests
 import os
 import json 
@@ -8,9 +10,12 @@ api_key = os.environ.get("rcs_key")
 """Fetch country data from the REST Countries API."""
 
 def fetch_data():
-    response = requests.get(api_url, headers = {
-    "Authorization": f"Bearer {api_key}"
-})
+    headers = {"Authorization": f"Bearer {api_key}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population,area",
+        "limit": 100,
+    }
+    response = requests.get(api_url, headers=headers, params=params)
     response.raise_for_status()
     return response.json()
 
@@ -20,7 +25,7 @@ def main():
     return data 
 if __name__ == "__main__":
     countries= main()
-    
+
     country_list = countries["data"]["objects"]
     for c in country_list: 
         print(c["names"]["common"])
