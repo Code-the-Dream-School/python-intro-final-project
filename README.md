@@ -1,4 +1,4 @@
-# [Project Title]
+# EXPLORE THE WORLD
 
 A brief one- or two-sentence description of what this program does.
 
