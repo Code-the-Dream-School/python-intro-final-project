@@ -57,7 +57,7 @@ if __name__ == "__main__":
     cleaned_countries = main()
 
 
-"""test the code"""
+#test the code
     print(len(cleaned_countries))
     print(type(cleaned_countries))
     for country in cleaned_countries:
