@@ -58,12 +58,12 @@ if __name__ == "__main__":
 
 
 """test the code"""
-print(len(cleaned_countries))
-print(type(cleaned_countries))
-for country in cleaned_countries:
-    print(f"Country: {country['name']}")
-    print(f"  Capital: {country['capital']}")
-    print(f"  Region: {country['region']}")
-    print(f"  Population: {country['population']}")
-    print(f"  Area: {country['area']}")
-    print("-" * 30)
+    print(len(cleaned_countries))
+    print(type(cleaned_countries))
+    for country in cleaned_countries:
+        print(f"Country: {country['name']}")
+        print(f"  Capital: {country['capital']}")
+        print(f"  Region: {country['region']}")
+        print(f"  Population: {country['population']}")
+        print(f"  Area: {country['area']['miles']} miles")
+        print("-" * 30)
