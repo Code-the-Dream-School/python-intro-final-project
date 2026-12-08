@@ -15,9 +15,13 @@ def fetch_data():
         "response_fields": "names.common,capitals,region,population,area",
         "limit": 100,
     }
-    response = requests.get(api_url, headers=headers, params=params)
-    response.raise_for_status()
-    return response.json()
+    try: 
+        response = requests.get(api_url, headers=headers, params=params)
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as e:
+        print(f"Error fetching data: {e}")
+        return {"data": {"objects": []}}
 
 """Process the raw data and extract relevant information."""
 def process_data(data):
