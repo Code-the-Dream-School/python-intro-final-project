@@ -1,5 +1,3 @@
-
-
 import requests
 import os
 import json 
@@ -19,13 +17,40 @@ def fetch_data():
     response.raise_for_status()
     return response.json()
 
-def main():
-    data = fetch_data()
-    print(data)
-    return data 
-if __name__ == "__main__":
-    countries= main()
+def process_data(data):
+    country_list = data["data"]["objects"]
+    cleaned_countries = []
 
-    country_list = countries["data"]["objects"]
-    for c in country_list: 
-        print(c["names"]["common"])
+    keys = ["name", "capital", "region", "population", "area"]
+
+    for c in country_list:
+        if c.get("capitals"):
+            capital = c["capitals"][0]["name"]
+        else:
+            capital = None
+
+        values = [
+            c.get("names", {}).get("common"),
+            capital,
+            c.get("region"),
+            c.get("population"),
+            c.get("area")
+        ]
+
+        cleaned_countries.append(dict(zip(keys, values)))
+
+    return cleaned_countries
+
+
+def main():
+    raw_data = fetch_data()
+    cleaned_countries = process_data(raw_data)
+    return cleaned_countries
+
+
+if __name__ == "__main__":
+    cleaned_countries = main()
+
+    print(len(cleaned_countries))
+    print(cleaned_countries[0])
+    print(type(cleaned_countries))
