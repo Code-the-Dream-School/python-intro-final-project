@@ -23,6 +23,10 @@ This project uses the API key as an environment variable named rcs_key in PowerS
 3. Install dependencies:
    ```bash
    pip install -r requirements.txt
+   use the following Python libs: 
+   import difflib 
+   import requests
+   import os   
    ```
 
 ## Usage
