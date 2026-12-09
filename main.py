@@ -151,86 +151,86 @@ def print_pretty_border(text):
     print("║  " + text + "  ║")
     print("╚" + "═" * width + "╝")
 
-    def explore(cleaned_countries):
-        while True: 
-            print_pretty_border("Explore the World")
-            print("\nMake a selection to learn more:")
-            print("\n1. Search for a country by name")
-            print("2. Learn more about countries in a specific region")
-            print("3. Top 5 largest countries by area")
-            print("4. Top 5 most populated countries")
-            print("5. Exit")
+def explore(cleaned_countries):
+    while True: 
+        print_pretty_border("Explore the World")
+        print("\nMake a selection to learn more:")
+        print("\n1. Search for a country by name")
+        print("2. Learn more about countries in a specific region")
+        print("3. Top 5 largest countries by area")
+        print("4. Top 5 most populated countries")
+        print("5. Exit")
 
-            choice = input("\nChoose your exploration: ").strip()
+        choice = input("\nChoose your exploration: ").strip()
 
-            if choice == "1":
-                search = input("Enter a country name: ").strip().lower()
+        if choice == "1":
+            search = input("Enter a country name: ").strip().lower()
 
-                if search == "":
-                    print("Please enter a country name.")
+            if search == "":
+                print("Please enter a country name.")
+            else:
+                matches = []
+
+                for country in cleaned_countries:
+                    if search in country["name"].lower():
+                        matches.append(country)
+
+                if matches:
+                    display_results(matches)
                 else:
+                    print("No matching countries found.")
+
+        elif choice == "2":
+            regions = select_regions(cleaned_countries)
+            display_regions(regions)
+            while True:
+                region_choice = input("\nEnter a region name: ").strip().lower()
+                selected_region = None 
+
+                for region in regions: 
+                    if region_choice == region.lower():
+                        selected_region = region
+                        break
+
+                if selected_region:
                     matches = []
 
                     for country in cleaned_countries:
-                        if search in country["name"].lower():
+                        if country["region"] == selected_region:
                             matches.append(country)
-
-                    if matches:
-                        display_results(matches)
-                    else:
-                        print("No matching countries found.")
-
-            elif choice == "2":
-                regions = select_regions(cleaned_countries)
-                display_regions(regions)
-                while True:
-                    region_choice = input("\nEnter a region name: ").strip().lower()
-                    selected_region = None 
-
-                    for region in regions: 
-                        if region_choice == region.lower():
-                            selected_region = region
-                            break
-
-                    if selected_region:
-                        matches = []
-
-                        for country in cleaned_countries:
-                            if country["region"] == selected_region:
-                                matches.append(country)
-                        display_results(matches)
-                        break
-                    else:
-                        print("Region not found. Please try again.")
+                    display_results(matches)
+                    break
+                else:
+                    print("Region not found. Please try again.")
 
 
-            elif choice == "3":
-                top_five = [] 
-                for country in cleaned_countries:
-                    if isinstance(country["area"], dict):
-                        top_five.append(country)
-                top_countries = sorted(top_five, key=lambda country: country["area"]["miles"], reverse=True)[:5]
+        elif choice == "3":
+            top_five = [] 
+            for country in cleaned_countries:
+                if isinstance(country["area"], dict):
+                    top_five.append(country)
+            top_countries = sorted(top_five, key=lambda country: country["area"]["miles"], reverse=True)[:5]
 
-                print("\nThe five largest countries in the world by area are: ")
-                display_results(top_countries)
+            print("\nThe five largest countries in the world by area are: ")
+            display_results(top_countries)
                 
-            elif choice == "4":
-                top_populated = []
-                for country in cleaned_countries:
-                    if isinstance(country["population"], int):
-                        top_populated.append(country)
-                sorted_populated = sorted(top_populated, key=lambda country: country["population"], reverse=True)[:5]
+        elif choice == "4":
+            top_populated = []
+            for country in cleaned_countries:
+                if isinstance(country["population"], int):
+                    top_populated.append(country)
+            sorted_populated = sorted(top_populated, key=lambda country: country["population"], reverse=True)[:5]
 
-                print("\nThe five most populated countries in the world are: ")
-                display_results(sorted_populated)
+            print("\nThe five most populated countries in the world are: ")
+            display_results(sorted_populated)
 
-            elif choice == "5":
-                print("Thank you for exploring the world!")
-                break
+        elif choice == "5":
+            print("Thank you for exploring the world!")
+            break
 
-            else:
-                print("That is not a valid choice. Try again.")
+        else:
+            print("That is not a valid choice. Try again.")
 
-    if __name__ == "__main__":
-        cleaned_countries = main()
-        explore(cleaned_countries)
+if __name__ == "__main__":
+    cleaned_countries = main()
+    explore(cleaned_countries)
