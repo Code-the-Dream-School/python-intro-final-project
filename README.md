@@ -40,7 +40,7 @@ When the program runs, the user sees a title header for the program and is promp
 
 Describe each interaction your CLI supports.
 
-Search for country by name: User types a name and gets details for all matching countries. Partial matches are returned. Spelling mistakes will not retrieve possible matches
+Search for country by name: User types a name and gets details for all matching countries. Partial matches are returned. Spelling mistakes can retrieve matches up til specified limit. 
 Explore a region: user is provided with the names of the regions available to search from. User types in the name and the api retrieves all countries + data for that region. 
 View 5 top largest countries: this selection retrieves the 5 largest countries in the world sorted by area in descending order 
 View top 5 most populated countries: this selection retrieves the top 5 countries with the world's largest population, sorted in descending order. 
