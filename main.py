@@ -124,34 +124,35 @@ def print_pretty_border(text):
     print("╚" + "═" * width + "╝")
 
 
-def explore():
-    print_pretty_border("Explore the World")
-   print("\nMake a selection to learn more:")
-    print("\n1. Search for a country by name")
-    print("2. Search by region")
-    print("3. Top 5 largest countries by area")
-    print("4. Top 5 most populated countries")
-    print("5. Exit")
+def explore(countries):
+    while True: 
+        print_pretty_border("Explore the World")
+        print("\nMake a selection to learn more:")
+        print("\n1. Search for a country by name")
+        print("2. Search by region")
+        print("3. Top 5 largest countries by area")
+        print("4. Top 5 most populated countries")
+        print("5. Exit")
 
-    choice = input("\nSelect your first exploration: ").strip()
+        choice = input("\nSelect your first exploration: ").strip()
 
-    if choice == "1":
-        print("Country search selected. ")
+        if choice == "1":
+            print("Country search selected. ")
 
-    elif choice == "2":
-        print("Region search selected. ")
+        elif choice == "2":
+            print("Region search selected. ")
 
-    elif choice == "3":
-        print("The five largest countries in the world are: ")
+        elif choice == "3":
+            print("The five largest countries in the world are: ")
 
-    elif choice == "4":
-        print("The five most populated countries in the world are: ")
+        elif choice == "4":
+            print("The five most populated countries in the world are: ")
 
-    elif choice == "5":
-        print("Thank you for exploring the world!")
+        elif choice == "5":
+            print("Thank you for exploring the world!")
 
-    else:
-        print("That is not a valid choice. Try again.")
+        else:
+            print("That is not a valid choice. Try again.")
 
 
 if __name__ == "__main__":
