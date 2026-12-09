@@ -105,11 +105,11 @@ def display_results(results):
         print("\nCountry:", country["name"])
         print("Capital:", country["capital"])
         print("Region:", country["region"])
-        print("Population:", country["population"])
+        print("Population:", f"{country['population']:,}")
 
         if isinstance(country["area"], dict):
             print("Area:",f"{country['area']['miles']:,}", "square miles")
-            
+
         else:
             print("Area:", country["area"])
 
@@ -151,7 +151,7 @@ def explore(cleaned_countries):
         print("4. Top 5 most populated countries")
         print("5. Exit")
 
-        choice = input("\nSelect your first exploration: ").strip()
+        choice = input("\nChoose your exploration: ").strip()
 
         if choice == "1":
             search = input("Enter a country name: ").strip().lower()
@@ -173,27 +173,25 @@ def explore(cleaned_countries):
         elif choice == "2":
             regions = select_regions(cleaned_countries)
             display_regions(regions)
+            while True:
+                region_choice = input("\nEnter a region name: ").strip().lower()
+                selected_region = None 
 
-            region_choice = input("\nEnter a region name: ").strip().lower()
-            selected_region = None 
+                for region in regions: 
+                    if region_choice == region.lower():
+                        selected_region = region
+                        break
 
-            for region in regions: 
-                if region_choice == region.lower():
-                    selected_region = region
+                if selected_region:
+                    matches = []
 
-            if selected_region:
-                matches = []
-
-                for country in cleaned_countries:
-                    if country["region"] == selected_region:
-                        matches.append(country)
-
-                if matches:
+                    for country in cleaned_countries:
+                        if country["region"] == selected_region:
+                            matches.append(country)
                     display_results(matches)
+                    break
                 else:
-                    print("No countries found in that region.")
-            else:
-                print("Region not found. Please try again.")
+                    print("Region not found. Please try again.")
 
 
         elif choice == "3":
