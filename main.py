@@ -172,7 +172,7 @@ def explore(cleaned_countries):
                 matches = []
 
                 for country in cleaned_countries:
-                    if search in country["name"].lower():
+                    if isinstance(country["name"], str) and search in country["name"].lower():
                         matches.append(country)
 
                 if matches:
@@ -196,7 +196,7 @@ def explore(cleaned_countries):
                     matches = []
 
                     for country in cleaned_countries:
-                        if country["region"] == selected_region:
+                        if isinstance(country["region"], str) and country["region"].lower() == selected_region:
                             matches.append(country)
                     display_results(matches)
                     break
