@@ -75,28 +75,43 @@ def process_data(data):
 
     return cleaned_countries
 
+def select_regions(countries):
+    regions = []
+
+    for c in countries:
+        region = c.get("region")
+
+        if region is not None:
+            regions.append(region)
+
+    unique_regions = list(set(regions))
+    unique_regions.sort()
+
+    return unique_regions
+
+
+def display_regions(regions):
+    print("\nAvailable regions:")
+
+    for index, region in enumerate(regions, start=1):
+        print(f"{index}. {region}")
+
 """Main function to fetch and process country data."""
 def main():
     raw_data = fetch_data()
     cleaned_countries = process_data(raw_data)
     return cleaned_countries
 
-if __name__ == "__main__":
-    cleaned_countries = main()
-
-
-
-
 #This is a test of the main function to ensure that the data is being fetched and processed correctly.
-    print(len(cleaned_countries))
-    print(type(cleaned_countries))
-    for country in cleaned_countries:
-        print(f"Country: {country['name']}")
-        print(f"  Capital: {country['capital']}")
-        print(f"  Region: {country['region']}")
-        print(f"  Population: {country['population']}")
-        print(f"  Area: {country['area']['miles']} miles")
-        print("-" * 30)
+#    print(len(cleaned_countries))
+#   print(type(cleaned_countries))
+#    for country in cleaned_countries:
+#       print(f"Country: {country['name']}")
+#        print(f"  Capital: {country['capital']}")
+#        print(f"  Region: {country['region']}")
+#        print(f"  Population: {country['population']}")
+#        print(f"  Area: {country['area']['miles']} miles")
+#        print("-" * 30)
 
     
 # This is the actual code for Explore the World, which is a simple command-line interface for exploring country data.
@@ -111,18 +126,34 @@ def print_pretty_border(text):
 
 def explore():
     print_pretty_border("Explore the World")
+   print("\nMake a selection to learn more:")
+    print("\n1. Search for a country by name")
+    print("2. Search by region")
+    print("3. Top 5 largest countries by area")
+    print("4. Top 5 most populated countries")
+    print("5. Exit")
 
-    print("1. Search for a country by name: ")
-    print("2. Filter by region: (example: Africa, Asia, Europe")
-    print("3. View all countries")
+    choice = input("\nSelect your first exploration: ").strip()
 
-    choice = input("Please enter your choice: ")
-    return choice
+    if choice == "1":
+        print("Country search selected. ")
+
+    elif choice == "2":
+        print("Region search selected. ")
+
+    elif choice == "3":
+        print("The five largest countries in the world are: ")
+
+    elif choice == "4":
+        print("The five most populated countries in the world are: ")
+
+    elif choice == "5":
+        print("Thank you for exploring the world!")
+
+    else:
+        print("That is not a valid choice. Try again.")
 
 
 if __name__ == "__main__":
     cleaned_countries = main()
-
-    print(len(cleaned_countries))
-
-    choice = explore()
+    explore(cleaned_countries)
