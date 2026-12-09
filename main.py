@@ -178,7 +178,15 @@ def explore(countries):
                 print("Region not found. Try again.")
 
         elif choice == "3":
-            print("The five largest countries in the world are: ")
+            top_five = [] 
+            for country in cleaned_countries:
+                if isinstance(country["area"], dict):
+                    top_five.append((country["name"], country["area"]))
+            top_countries = sorted(top_fice, key=lmbda country: country["area"]["miles"], reverse=True)[:5]
+          
+                    
+            print(f"The five largest countries in the world are: ")
+            display_results(top_countries)
 
         elif choice == "4":
             print("The five most populated countries in the world are: ")
