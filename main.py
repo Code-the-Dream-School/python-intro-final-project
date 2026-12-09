@@ -36,7 +36,7 @@ def fetch_data():
 
         return records
 
-    """check the value and return a default message if it's None or empty."""
+"""check the value and return a default message if it's None or empty."""
     def check_value(value):
         if value is None or value == "":
             return "Not available"
