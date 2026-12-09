@@ -1,5 +1,5 @@
 """import the necessary libraries"""
-
+import difflib
 import requests
 import os
 
@@ -128,18 +128,7 @@ def main():
     cleaned_countries = process_data(raw_data)
     return cleaned_countries
 
-    #This is a test of the main function to ensure that the data is being fetched and processed correctly.
-    #    print(len(cleaned_countries))
-    #   print(type(cleaned_countries))
-    #    for country in cleaned_countries:
-    #       print(f"Country: {country['name']}")
-    #        print(f"  Capital: {country['capital']}")
-    #        print(f"  Region: {country['region']}")
-    #        print(f"  Population: {country['population']}")
-    #        print(f"  Area: {country['area']['miles']} miles")
-    #        print("-" * 30)
-
-        
+      
 """ This is the actual code for Explore the World, beginnig with a border. 
 This is a simple command-line interface for exploring 
 country data."""
@@ -174,7 +163,20 @@ def explore(cleaned_countries):
                 for country in cleaned_countries:
                     if isinstance(country["name"], str) and search in country["name"].lower():
                         matches.append(country)
-
+                if not matches: 
+                    country_name = [
+                        country["name"].lower() for country in cleaned_countries 
+                        if isinstance(country["name"], str)
+                    ]
+                    suggestions = difflib.get_close_matches(
+                        search, 
+                        country_name, 
+                        n=3, 
+                        cutoff=0.6
+                        )
+                    for country in cleaned_countries: 
+                        if country["name"].lower() in suggestions: 
+                            matches.append(country)
                 if matches:
                     display_results(matches)
                 else:
@@ -196,7 +198,7 @@ def explore(cleaned_countries):
                     matches = []
 
                     for country in cleaned_countries:
-                        if isinstance(country["region"], str) and country["region"].lower() == selected_region:
+                        if isinstance(country["region"], str) and country["region"].lower() == selected_region.lower():
                             matches.append(country)
                     display_results(matches)
                     break
