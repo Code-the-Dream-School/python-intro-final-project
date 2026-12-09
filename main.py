@@ -134,28 +134,48 @@ def explore(countries):
         print("4. Top 5 most populated countries")
         print("5. Exit")
 
+        
+        while True:
         choice = input("\nSelect your first exploration: ").strip()
 
         if choice == "1":
-            if choice == "1":
-    search = input("Enter a country name: ").strip().lower()
+            search = input("Enter a country name: ").strip().lower()
 
-    if search == "":
-        print("Please enter a country name.")
-    else:
-        matches = []
+            if search == "":
+                print("Please enter a country name.")
+            else:
+                matches = []
 
-        for country in cleaned_countries:
-            if search in country["name"].lower():
-                matches.append(country)
+            for country in cleaned_countries:
+                if search in country["name"].lower():
+                    matches.append(country)
 
-        if matches:
-            display_results(matches)
-        else:
-            print("No matching countries found.")
+            if matches:
+                display_results(matches)
+            else:
+                print("No matching countries found.")
 
         elif choice == "2":
-            print("Region search selected. ")
+            regions = select_regions(cleaned_countries)
+            print("\nAvailable regions:")
+            for index, region in enumerate(regions, start=1):
+                print(f"{index}. {region}")
+
+            region_choice = input("\nSelect a region by number: ").strip().lower()
+            selected_region = None 
+
+            for region in regions: 
+                if region_choice == region.lower():
+                    selected_region = region
+                if selected_region:
+                    matches []
+
+                for country in cleaned_countries:
+                    if country["region"] == selected_region:
+                        matches.append(country)
+                disoplay_results(matches)
+            else:
+                print("Region not found. Try again.")
 
         elif choice == "3":
             print("The five largest countries in the world are: ")
