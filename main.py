@@ -188,10 +188,18 @@ def explore(countries):
                 print(f"{country[0]}: {country[1]:,} square miles")
             
         elif choice == "4":
-            print("The five most populated countries in the world are: ")
+            top_populated = []
+            for country in cleaned_countries:
+                if isinstance(country["population"], int):
+                    top_populated.append((country["name"], country["population"]))
+            sorted_populated = sorted(top_populated, key=lambda country: country[1], reverse=True)[:5]
+
+            for country in sorted_populated:
+                print(f"{country[0]}: {country[1]:,}")
 
         elif choice == "5":
             print("Thank you for exploring the world!")
+            break
 
         else:
             print("That is not a valid choice. Try again.")
