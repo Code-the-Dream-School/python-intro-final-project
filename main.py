@@ -137,7 +137,22 @@ def explore(countries):
         choice = input("\nSelect your first exploration: ").strip()
 
         if choice == "1":
-            print("Country search selected. ")
+            if choice == "1":
+    search = input("Enter a country name: ").strip().lower()
+
+    if search == "":
+        print("Please enter a country name.")
+    else:
+        matches = []
+
+        for country in cleaned_countries:
+            if search in country["name"].lower():
+                matches.append(country)
+
+        if matches:
+            display_results(matches)
+        else:
+            print("No matching countries found.")
 
         elif choice == "2":
             print("Region search selected. ")
@@ -153,7 +168,6 @@ def explore(countries):
 
         else:
             print("That is not a valid choice. Try again.")
-
 
 if __name__ == "__main__":
     cleaned_countries = main()
