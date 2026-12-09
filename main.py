@@ -17,113 +17,116 @@ def fetch_data():
     offset = 0
     more = True
 
-        try:
-            while more:
-                params = {
-                    "response_fields": "names.common,capitals,region,population,area",
-                    "limit": 100,
-                    "offset": offset,
-                }
-                response = requests.get(api_url, headers=headers, params=params, timeout=10)
-                response.raise_for_status()
-                page = response.json()["data"]
-                records.extend(page["objects"])
-                more = page["meta"]["more"]
-                offset += 100
-        except requests.exceptions.RequestException as e:
-            print(f"Error: could not fetch data. {e}")
-            return []
-
-        return records
-
-"""check the value and return a default message if it's None or empty."""
-def check_value(value):
-        if value is None or value == "":
-            return "Not available"
-
-        elif isinstance(value, dict):
-            return {
-                key: check_value(nested_value)
-                for key, nested_value in value.items()
+    try:
+        while more:
+            params = {
+                "response_fields": "names.common,capitals,region,population,area",
+                "limit": 100,
+                "offset": offset,
             }
-        elif isinstance(value, list):
-            return [check_value(item) for item in value]
+            response = requests.get(api_url, headers=headers, params=params, timeout=10)
+            response.raise_for_status()
+            page = response.json()["data"]
+            records.extend(page["objects"])
+            more = page["meta"]["more"]
+            offset += 100
+    except requests.exceptions.RequestException as e:
+        print(f"Error: could not fetch data. {e}")
+        return []
+
+    return records
+
+"""Check the value and return a default message if it's None or empty."""
+def check_value(value):
+    if value is None or value == "":
+        return "Not available"
+
+    elif isinstance(value, dict):
+        return {
+            key: check_value(nested_value)
+            for key, nested_value in value.items()
+        }
+    elif isinstance(value, list):
+        return [check_value(item) for item in value]
+
+    else:
+        return value
+
+"""Process the raw data and extract relevant information."""
+def process_data(data):
+    country_list = data
+    cleaned_countries = []
+
+    keys = ["name", "capital", "region", "population", "area"]
+
+    for c in country_list:
+        if c.get("capitals"):
+            capital = c["capitals"][0]["name"]
+        else:
+            capital = None
+
+        values = [
+            c.get("names", {}).get("common"),
+            capital,
+            c.get("region"),
+            c.get("population"),
+            c.get("area")
+        ]
+        values = [check_value(value) for value in values]
+
+        cleaned_countries.append(dict(zip(keys, values)))
+
+    return cleaned_countries
+
+"""Inserts the available regions into a list, removes duplicates, and sorts them alphabetically. 
+Used in the main menu after user selects option 2. """
+def select_regions(countries):
+    regions = []
+
+    for c in countries:
+        region = c.get("region")
+
+        if region is not None:
+            regions.append(region)
+
+    unique_regions = list(set(regions))
+    unique_regions.sort()
+
+    return unique_regions
+
+
+def display_regions(regions):
+    print("\nAvailable regions:")
+
+    for index, region in enumerate(regions, start=1):
+        print(f"{index}. {region}")
+
+"""Display the results of the country search or selection."""
+def display_results(results):
+    if not results:
+        print("No results found.")
+        return
+
+    for country in results:
+        print("\nCountry:", country["name"])
+        print("Capital:", country["capital"])
+        print("Region:", country["region"])
+        if isinstance(country["population"], int):
+            print("Population:", f"{country['population']:,}")  
+        else: 
+            print("Population:", country["population"])
+
+        if isinstance(country["area"], dict):
+            print("Area:",f"{country['area']['miles']:,}", "square miles")
 
         else:
-            return value
+            print("Area:", country["area"])
 
-    """Process the raw data and extract relevant information."""
-    def process_data(data):
-        country_list = data
-        cleaned_countries = []
-
-        keys = ["name", "capital", "region", "population", "area"]
-
-        for c in country_list:
-            if c.get("capitals"):
-                capital = c["capitals"][0]["name"]
-            else:
-                capital = None
-
-            values = [
-                c.get("names", {}).get("common"),
-                capital,
-                c.get("region"),
-                c.get("population"),
-                c.get("area")
-            ]
-            values = [check_value(value) for value in values]
-
-            cleaned_countries.append(dict(zip(keys, values)))
-
-        return cleaned_countries
-
-    def select_regions(countries):
-        regions = []
-
-        for c in countries:
-            region = c.get("region")
-
-            if region is not None:
-                regions.append(region)
-
-        unique_regions = list(set(regions))
-        unique_regions.sort()
-
-        return unique_regions
-
-
-    def display_regions(regions):
-        print("\nAvailable regions:")
-
-        for index, region in enumerate(regions, start=1):
-            print(f"{index}. {region}")
-
-    def display_results(results):
-        if not results:
-            print("No results found.")
-            return
-
-        for country in results:
-            print("\nCountry:", country["name"])
-            print("Capital:", country["capital"])
-            print("Region:", country["region"])
-            if isinstance(country["population"], int):
-                print("Population:", f"{country['population']:,}")  
-            else: 
-                print("Population:", country["population"])
-
-            if isinstance(country["area"], dict):
-                print("Area:",f"{country['area']['miles']:,}", "square miles")
-
-            else:
-                print("Area:", country["area"])
-
-    """Main function to fetch and process country data."""
-    def main():
-        raw_data = fetch_data()
-        cleaned_countries = process_data(raw_data)
-        return cleaned_countries
+"""Main function to fetch and process country data."""
+def main():
+    raw_data = fetch_data()
+    cleaned_countries = process_data(raw_data)
+    return cleaned_countries
 
     #This is a test of the main function to ensure that the data is being fetched and processed correctly.
     #    print(len(cleaned_countries))
@@ -137,15 +140,16 @@ def check_value(value):
     #        print("-" * 30)
 
         
-    # This is the actual code for Explore the World, which is a simple command-line interface for exploring country data.
-    def print_pretty_border(text):
-        padding = 4
-        width = len(text) + padding
+""" This is the actual code for Explore the World, beginnig with a border. 
+This is a simple command-line interface for exploring 
+country data."""
+def print_pretty_border(text):
+    padding = 4
+    width = len(text) + padding
 
-        print("╔" + "═" * width + "╗")
-        print("║  " + text + "  ║")
-        print("╚" + "═" * width + "╝")
-
+    print("╔" + "═" * width + "╗")
+    print("║  " + text + "  ║")
+    print("╚" + "═" * width + "╝")
 
     def explore(cleaned_countries):
         while True: 
