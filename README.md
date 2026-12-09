@@ -38,7 +38,7 @@ python main.py
 When the program runs, the user sees a title header for the program and is prompted to make a selection. User can select from four options. The fifth option exits the program. The first two options require further user input. Options 3 and 4 provide real-time data as specified when selected. 
 ## CLI Interactions
 
-Describe each interaction your CLI supports. For example:
+Describe each interaction your CLI supports.
 
 Search for country by name: User types a name and gets details for all matching countries. Partial matches are returned. Spelling mistakes will not retrieve possible matches
 Explore a region: user is provided with the names of the regions available to search from. User types in the name and the api retrieves all countries + data for that region. 
