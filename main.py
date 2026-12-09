@@ -96,6 +96,23 @@ def display_regions(regions):
     for index, region in enumerate(regions, start=1):
         print(f"{index}. {region}")
 
+def display_results(results):
+    if not results:
+        print("No results found.")
+        return
+
+    for country in results:
+        print("\nCountry:", country["name"])
+        print("Capital:", country["capital"])
+        print("Region:", country["region"])
+        print("Population:", country["population"])
+
+        if isinstance(country["area"], dict):
+            print("Area:",f"{country['area']['miles']:,}", "square miles")
+            
+        else:
+            print("Area:", country["area"])
+
 """Main function to fetch and process country data."""
 def main():
     raw_data = fetch_data()
@@ -149,19 +166,13 @@ def explore(cleaned_countries):
                         matches.append(country)
 
                 if matches:
-                    for country in matches:
-                        print("\nCountry:", country["name"])
-                        print("Capital:", country["capital"])
-                        print("Region:", country["region"])
-                        print("Population:", country["population"])
+                    display_results(matches)
                 else:
                     print("No matching countries found.")
 
         elif choice == "2":
             regions = select_regions(cleaned_countries)
-            print("\nAvailable regions:")
-            for index, region in enumerate(regions, start=1):
-                print(f"{index}. {region}")
+            display_regions(regions)
 
             region_choice = input("\nEnter a region name: ").strip().lower()
             selected_region = None 
@@ -171,42 +182,39 @@ def explore(cleaned_countries):
                     selected_region = region
 
             if selected_region:
-                 matches = []
+                matches = []
 
                 for country in cleaned_countries:
                     if country["region"] == selected_region:
                         matches.append(country)
-                        
-                 if matches:
-                    for country in matches:
-                    print("\nCountry:", country["name"])
-                    print("Capital:", country["capital"])
-                    print("Region:", country["region"])
-                    print("Population:", country["population"])
+
+                if matches:
+                    display_results(matches)
                 else:
-                    print("Region not found. Try again.")
+                    print("No countries found in that region.")
+            else:
+                print("Region not found. Please try again.")
+
 
         elif choice == "3":
             top_five = [] 
             for country in cleaned_countries:
                 if isinstance(country["area"], dict):
-                    top_five.append((country["name"], country["area"]["miles"]))
-            top_countries = sorted(top_five, key=lambda country: country[1], reverse=True)[:5]
+                    top_five.append(country)
+            top_countries = sorted(top_five, key=lambda country: country["area"]["miles"], reverse=True)[:5]
 
             print("\nThe five largest countries in the world by area are: ")
-            for country in top_countries:
-                print(f"{country[0]}: {country[1]:,} square miles")
+            display_results(top_countries)
             
         elif choice == "4":
             top_populated = []
             for country in cleaned_countries:
                 if isinstance(country["population"], int):
-                    top_populated.append((country["name"], country["population"]))
-            sorted_populated = sorted(top_populated, key=lambda country: country[1], reverse=True)[:5]
+                    top_populated.append(country)
+            sorted_populated = sorted(top_populated, key=lambda country: country["population"], reverse=True)[:5]
 
             print("\nThe five most populated countries in the world are: ")
-            for country in sorted_populated:
-                print(f"{country[0]}: {country[1]:,}")
+            display_results(sorted_populated)
 
         elif choice == "5":
             print("Thank you for exploring the world!")
