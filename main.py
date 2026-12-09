@@ -105,7 +105,10 @@ def display_results(results):
         print("\nCountry:", country["name"])
         print("Capital:", country["capital"])
         print("Region:", country["region"])
-        print("Population:", f"{country['population']:,}")
+        if isinstance(country["population"], int):
+            print("Population:", f"{country['population']:,}")  
+        else: 
+            print("Population:", country["population"])
 
         if isinstance(country["area"], dict):
             print("Area:",f"{country['area']['miles']:,}", "square miles")
