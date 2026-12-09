@@ -124,18 +124,16 @@ def print_pretty_border(text):
     print("╚" + "═" * width + "╝")
 
 
-def explore(countries):
+def explore(cleaned_countries):
     while True: 
         print_pretty_border("Explore the World")
         print("\nMake a selection to learn more:")
         print("\n1. Search for a country by name")
-        print("2. Search by region")
+        print("2. Learn more about countries in a specific region")
         print("3. Top 5 largest countries by area")
         print("4. Top 5 most populated countries")
         print("5. Exit")
 
-        
-        while True:
         choice = input("\nSelect your first exploration: ").strip()
 
         if choice == "1":
@@ -146,14 +144,18 @@ def explore(countries):
             else:
                 matches = []
 
-            for country in cleaned_countries:
-                if search in country["name"].lower():
-                    matches.append(country)
+                for country in cleaned_countries:
+                    if search in country["name"].lower():
+                        matches.append(country)
 
-            if matches:
-                display_results(matches)
-            else:
-                print("No matching countries found.")
+                if matches:
+                    for country in matches:
+                        print("\nCountry:", country["name"])
+                        print("Capital:", country["capital"])
+                        print("Region:", country["region"])
+                        print("Population:", country["population"])
+                else:
+                    print("No matching countries found.")
 
         elif choice == "2":
             regions = select_regions(cleaned_countries)
@@ -161,21 +163,28 @@ def explore(countries):
             for index, region in enumerate(regions, start=1):
                 print(f"{index}. {region}")
 
-            region_choice = input("\nSelect a region by number: ").strip().lower()
+            region_choice = input("\nEnter a region name: ").strip().lower()
             selected_region = None 
 
             for region in regions: 
                 if region_choice == region.lower():
                     selected_region = region
-                if selected_region:
-                    matches []
+
+            if selected_region:
+                 matches = []
 
                 for country in cleaned_countries:
                     if country["region"] == selected_region:
                         matches.append(country)
-                disoplay_results(matches)
-            else:
-                print("Region not found. Try again.")
+                        
+                 if matches:
+                    for country in matches:
+                    print("\nCountry:", country["name"])
+                    print("Capital:", country["capital"])
+                    print("Region:", country["region"])
+                    print("Population:", country["population"])
+                else:
+                    print("Region not found. Try again.")
 
         elif choice == "3":
             top_five = [] 
@@ -184,6 +193,7 @@ def explore(countries):
                     top_five.append((country["name"], country["area"]["miles"]))
             top_countries = sorted(top_five, key=lambda country: country[1], reverse=True)[:5]
 
+            print("\nThe five largest countries in the world by area are: ")
             for country in top_countries:
                 print(f"{country[0]}: {country[1]:,} square miles")
             
@@ -194,6 +204,7 @@ def explore(countries):
                     top_populated.append((country["name"], country["population"]))
             sorted_populated = sorted(top_populated, key=lambda country: country[1], reverse=True)[:5]
 
+            print("\nThe five most populated countries in the world are: ")
             for country in sorted_populated:
                 print(f"{country[0]}: {country[1]:,}")
 
