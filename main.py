@@ -9,13 +9,13 @@ api_key = os.environ.get("rcs_key")
 """Fetch country data from the REST Countries API."""
 
 def fetch_data():
-        if not api_key:
-            print("API key is missing. Check your environment variable.")
-            return []
-        headers = {"Authorization": f"Bearer {api_key}"}
-        records = []
-        offset = 0
-        more = True
+    if not api_key:
+        print("API key is missing. Check your environment variable.")
+        return []
+    headers = {"Authorization": f"Bearer {api_key}"}
+    records = []
+    offset = 0
+    more = True
 
         try:
             while more:
@@ -37,7 +37,7 @@ def fetch_data():
         return records
 
 """check the value and return a default message if it's None or empty."""
-    def check_value(value):
+def check_value(value):
         if value is None or value == "":
             return "Not available"
 
