@@ -1,36 +1,35 @@
+
 import requests
+import os
 
-API_URL = "https://your-api-url-here.com"  # Replace with your chosen API endpoint
+url = "https://api.restcountries.com/countries/v5"
+
+api_key = os.environ.get("RESTCOUNTRIES_API_KEY", "").strip()
+headers = {"Authorization": f"Bearer {api_key}"}
 
 
-def fetch_data():
-    """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
+def fetch_data(url, headers):
+    """Fetch data from the API. Returns the raw JSON response, or None on failure."""
     try:
-        response = requests.get(API_URL)
+        response = requests.get(url, headers=headers)
         response.raise_for_status()
-        return response.json()
+
+        data = response.json()
+        return data
+
     except requests.exceptions.RequestException as e:
         print(f"Error: could not fetch data. {e}")
-        return []
-
-
-def process_data(data):
-    """Extract and transform the fields you need. Returns a list of dictionaries."""
-    pass
-
-
-def display_results(results):
-    """Print results to the terminal in a readable format."""
-    pass
+        return None
 
 
 def main():
-    data = fetch_data()
+    data = fetch_data(url, headers)
+
     if not data:
         return
 
-    records = process_data(data)
-    display_results(records)
+    print("Successfully connected to the REST Countries API!")
+    print("API response received.")
 
 
 if __name__ == "__main__":
