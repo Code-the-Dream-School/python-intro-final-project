@@ -45,6 +45,68 @@ def process_data(data):
 
     return countries
 
+def display_results(results):
+    """Print results to the terminal in a readable format."""
+    for country in results:
+
+        print(f"Country: {country['name']}")
+        print(f"Capital: {country['capital']}")
+        print(f"Region: {country['region']}")
+        print(f"Population: {country['population']:,}")
+        print("-------------------------")
+
+def sort_population(records):
+    sorted_countries = sorted(
+        records,
+        key=lambda country: country["population"],
+        reverse=True
+    )
+    display_results(sorted_countries)
+
+def filter_region(records):
+    region_input = input(
+        "Select one of the following regions: Africa, Americas, Asia, Europe, Oceania, or Antarctic: "
+    ).lower()
+
+    filtered_countries = []
+
+    for country in records:
+        if country["region"].lower() == region_input:
+            filtered_countries.append(country)
+
+    if not filtered_countries:
+        print("No countries found for that region.")
+
+    display_results(filtered_countries)
+
+def country_menu(records):
+
+    while True:
+
+        print("\nWelcome to the Country Information Exploration!")
+        print("\nWhat would you like to do?")
+        print("1. View all countries")
+        print("2. View all countries from maximum population to minimum population")
+        print("3. Filter countries by region")
+        print("4. Quit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            display_results(records)
+
+        elif choice == "2":
+            sort_population(records)
+
+        elif choice == "3":
+            filter_region(records)
+
+        elif choice == "4":
+            print("Goodbye! Thank you for exploring.")
+            break
+
+        else:
+            print("Invalid choice. Please enter 1, 2, 3, or 4.")
 
 def main():
     data = fetch_data(url, headers)
@@ -55,8 +117,8 @@ def main():
     countries = process_data(data)
 
     print(f"Successfully processed {len(countries)} countries.")
-    print(countries[0])
 
+    country_menu(countries)
 
 if __name__ == "__main__":
     main()
