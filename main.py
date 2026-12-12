@@ -241,6 +241,7 @@ if __name__ == "__main__":
 #Extenstion A Plotting the populations by regions of the world using matplotlib
 
 region_population = {}
+region_count = {}
 for country in cleaned_countries:
     region = country["region"]
     population = country["population"]
@@ -249,11 +250,27 @@ for country in cleaned_countries:
             region_population[region] += population
         else:
             region_population[region] = population
+    if region in region_count:
+        region_count[region] += 1
+    else:
+        region_count[region] = 1
+    counts = [region_count[region] for region in labels]
 
 labels = list(region_population.keys())
 values = list(region_population.values())
 
 plt.bar(labels, values, color='green')
+
+for bar, count in zip(bars, counts):
+    plt.txt(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height() / 2, 
+        str(count),
+        ha='center',
+        va='center',
+        color='white',
+        fontweugight='bold'
+    )
 plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
 plt.xlabel("Region")
 plt.ylabel("Population")
