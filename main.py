@@ -276,7 +276,7 @@ for bar, count in zip(bars, counts):
     )
 plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
 plt.xlabel("Region")
-plt.ylabel("Population")
+plt.ylabel("Population (bn)")
 plt.title("Populations by World Regions")
 plt.figtext(
     0.5, 0.01,
