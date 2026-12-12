@@ -2,6 +2,7 @@
 import difflib
 import requests
 import os
+import matplotlib.pyplot as plt
 
 api_url = "https://api.restcountries.com/countries/v5"
 api_key = os.environ.get("rcs_key")
@@ -236,3 +237,20 @@ def explore(cleaned_countries):
 if __name__ == "__main__":
     cleaned_countries = main()
     explore(cleaned_countries)
+
+#Extenstion A Plotting the populations by regions of the world using matplotlib
+labels = [r["region"] for r in cleaned_countries]
+values = [r["population"] for r in cleaned_countries]
+
+plt.bar(labels, values)
+plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
+plt.xlabel("Region")
+plt.ylabel("Population")
+plt.title("Populations by Regions of the World")
+plt.tight_layout()
+plt.savefig("World_populations.png")  # Save the chart as a PNG file
+plt.show()
+
+
+
+
