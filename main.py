@@ -280,7 +280,7 @@ plt.ylabel("Population")
 plt.title("Populations by World Regions")
 plt.figtext(
     0.5, 0.01,
-    "Numbers above each bar = Number of countries in that region",
+    "Numbers above bars = # of countries orterritories",
     ha="center",
     fontsize=9
 )
