@@ -242,9 +242,12 @@ if __name__ == "__main__":
 
 region_population = {}
 region_count = {}
+
+
 for country in cleaned_countries:
     region = country["region"]
     population = country["population"]
+
     if isinstance(region, str) and region != "Not available" and isinstance(population, int):
         if region in region_population:
             region_population[region] += population
@@ -254,22 +257,22 @@ for country in cleaned_countries:
         region_count[region] += 1
     else:
         region_count[region] = 1
-    counts = [region_count[region] for region in labels]
 
 labels = list(region_population.keys())
 values = list(region_population.values())
+counts = [region_count[region] for region in labels]
 
-plt.bar(labels, values, color='green')
+bars = plt.bar(labels, values, color='green')
 
 for bar, count in zip(bars, counts):
-    plt.txt(
+    plt.text(
         bar.get_x() + bar.get_width() / 2,
-        bar.get_height() / 2, 
+        bar.get_height(), 
         str(count),
         ha='center',
-        va='center',
-        color='white',
-        fontweugight='bold'
+        va='bottom',
+        color='black',
+        fontweight='bold'
     )
 plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
 plt.xlabel("Region")
