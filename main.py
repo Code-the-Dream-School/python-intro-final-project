@@ -242,7 +242,7 @@ if __name__ == "__main__":
 labels = [r["region"] for r in cleaned_countries]
 values = [r["population"] for r in cleaned_countries]
 
-plt.bar(labels, values)
+plt.bar(labels, values, color='green')
 plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
 plt.xlabel("Region")
 plt.ylabel("Population")
