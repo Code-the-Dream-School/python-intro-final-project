@@ -239,8 +239,19 @@ if __name__ == "__main__":
     explore(cleaned_countries)
 
 #Extenstion A Plotting the populations by regions of the world using matplotlib
-labels = [r["region"] for r in cleaned_countries]
-values = [r["population"] for r in cleaned_countries]
+
+region_population = {}
+for country in cleaned_countries:
+    region = country["region"]
+    population = country["population"]
+    if isinstance(region, str) and region != "Not available" and isinstance(population, int):
+        if region in region_population:
+            region_population[region] += population
+        else:
+            region_population[region] = population
+
+labels = list(region_population.keys())
+values = list(region_population.values())
 
 plt.bar(labels, values, color='green')
 plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
