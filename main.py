@@ -277,7 +277,13 @@ for bar, count in zip(bars, counts):
 plt.xticks(rotation=45, ha="right")  # Rotate x-axis labels for better readability
 plt.xlabel("Region")
 plt.ylabel("Population")
-plt.title("Populations by Regions of the World")
+plt.title("Populations by World Regions")
+plt.figtext(
+    0.5, 0.01,
+    "Numbers above each bar = Number of countries in that region",
+    ha="center",
+    fontsize=9
+)
 plt.tight_layout()
 plt.savefig("World_populations.png")  # Save the chart as a PNG file
 plt.show()
