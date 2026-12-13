@@ -1,5 +1,6 @@
 import requests
 import csv
+from datetime import datetime 
 
 API_URL = "https://openlibrary.org/search.json"  
 
@@ -81,8 +82,10 @@ def main():
             if not last_results:
                 print(f'Search for books first then export')
                 continue
-            export_to_csv(prepare_for_export(last_results), 'library_search.csv')
-            print(f'Exported {len(last_results)} books to library_search.csv')
+            timestamp = datetime.now().strftime('%Y-%m-%d_%H%M%S')
+            filename = f'library_search_{timestamp}.csv'
+            export_to_csv(prepare_for_export(last_results), filename)
+            print(f'Exported {len(last_results)} books to {filename}')
             continue
         elif choice == '4':
             break
