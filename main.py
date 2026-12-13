@@ -78,10 +78,18 @@ def main():
         elif choice == '2':
             search_type = 'author'
         elif choice == '3':
+            if not last_results:
+                print(f'Search for books first then export')
+                continue
+            export_to_csv(prepare_for_export(last_results), 'library_search.csv')
+            print(f'Exported {len(last_results)} books to library_search.csv')
+            continue
+        elif choice == '4':
             break
         else:
             print('Invalid choice. Please try again.')
             continue
+        
 
         search_text = input('Search for: ').strip()
         if not search_text:
@@ -102,4 +110,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main() 
