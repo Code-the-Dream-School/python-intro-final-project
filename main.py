@@ -64,6 +64,7 @@ def export_to_csv(records, filename):
 
 
 def main():
+    last_results = []
     while True:
         print()
         print('==== Open Library Search ====')
@@ -96,6 +97,7 @@ def main():
     
 
         records = clean_books(raw)
+        last_results = records
         show_books(records)
 
 
