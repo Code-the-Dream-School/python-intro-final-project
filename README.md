@@ -45,3 +45,19 @@ The CSV is saved as a library_search with the date and time.
 
 # Extension track
 Data pipeline. Export the cleaned data to a well-structured CSV using csv.DictWriter
+
+## Data Cleaning Decisions
+
+I exported four fields to the CSV: title, author, first published year, and book length (the median page count). These are the same fields the search tool shows on screen, and together they are enough to identify and compare books. The Open Library API has many other fields, but I left them out so the file stays simple.
+
+For missing values, I replaced empty data with the text "Unknown" instead of leaving a blank or using 0. A blank cell doesn't say whether the data is missing or was forgotten, and a 0 would make a book look like it has no pages and pull down any average. The word "Unknown" in a column where numbers are expected is clear for human reading, but if someone wanted to use my file in a program they wrote, they would have to account for it, because "Unknown" is not a number. 
+
+## Data Cleaning Decisions
+
+I exported four fields to the CSV: title, author, first published year, and book length (the median page count). These are the same fields the search tool shows on screen, and together they are enough to identify and compare books. The Open Library API has many other fields, but I left them out so the file stays simple.
+
+For missing values, I replaced empty data with the text "Unknown" instead of leaving a blank or using 0. A blank cell doesn't say whether the data is missing or was forgotten, and a 0 would make a book look like it has no pages and would pull down any average. The word "Unknown" in a column where numbers are expected is clear for human readers, but if someone wanted to use my file in a program they wrote, they would have to account for it, because "Unknown" is not a number.
+
+Two kinds of records are left out of the CSV. Books with no title are skipped, because an entry without a title cannot be identified. Duplicates are also removed, keeping the first copy. I wrote the program to ignore capitalization and extra spaces when comparing books because one book appeared three times in my search results with inconsistent capitalization. Books with the same title but different authors are kept, because they are different books. Books with differently worded titles, such as the two "Planter's Guide" entries, are also kept, so a real, different book is never deleted by mistake.
+
+The API returns each book's authors as a list, and my program turns that list into one string, with the names separated by commas, because a CSV cell and a screen column can each hold only one value. For a book with more than one author, the CSV writer puts quotation marks around that string so the commas are not read as column breaks. A book with no authors gets an empty string, which is replaced with "Unknown" at export. The joining happens during cleaning, so the screen shows it too. The results shown on screen are the unfiltered search results, so every book the search returned is displayed. The CSV is the cleaned version of those results: missing values are replaced with "Unknown," untitled books are skipped, and duplicates are removed. These steps are applied only at export, so the on-screen results are unaffected. The screen sorts books by page count, while the CSV keeps the order the search returned them in.
