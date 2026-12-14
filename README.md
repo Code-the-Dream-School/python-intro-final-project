@@ -1,4 +1,4 @@
-# REST Countries API
+# REST API Country Exploration
 
 This program uses the data from REST Countries API to retrieve country information, such as, country name, capital, region, and population. The program processes the API response into a list of dictionaries and displays the information in a digestable format.
 
@@ -32,7 +32,11 @@ This project uses the [REST Countries API](https://api.restcountries.com/countri
 python main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+The program asks the user which exploration route they'd like: 
+1. View all countries
+2. View all countries from maximum population to minimum population
+3. Filter countries by region
+4. Quit
 
 The program asks the user which exploration route they'd like: 
 1. View all countries
@@ -42,8 +46,10 @@ The program asks the user which exploration route they'd like:
 
 ## CLI Interactions
 
-Describe each interaction your CLI supports. For example:
-
 1. View all countries- the user can see all the countries and their data
 2. View all countries from maximum population to minimum population- the user can view which countries are most populated to least
 3. Filter countries by region- the user name see which countries are in the following region: Africa, Americas, Asia, Europe, Oceania, or Antarctic
+
+## Visualization
+
+The bar graph is a visual of the most populated region out of the following: Africa, Americas, Asia, Europe, Oceania, or Antarctic.The data shows the population of Africa, Americas, Asia, Europe, Oceania, and Antarctic in millions. I chose to use a bar chart because I wanted to compare numeric values across regional categories.
