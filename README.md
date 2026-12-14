@@ -38,6 +38,12 @@ The program asks the user which exploration route they'd like:
 3. Filter countries by region
 4. Quit
 
+The program asks the user which exploration route they'd like: 
+1. View all countries
+2. View all countries from maximum population to minimum population
+3. Filter countries by region
+4. Quit
+
 ## CLI Interactions
 
 1. View all countries- the user can see all the countries and their data
