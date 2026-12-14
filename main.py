@@ -43,6 +43,22 @@ def show_books(results):
         pages = book['book_length'] or 'Unknown'
         print(f"{book['title']:<30.30}   {book['author']:<26.26}   {year:<16}   {pages:<16}")
 
+def is_valid(record):
+    '''Returns True if the book has a valid title'''
+    return record["title"] != "Untitled"
+
+
+def remove_duplicates(records):
+    '''New list with no duplicates'''      
+    seen = set()
+    unique = []
+    for record in records:
+        key = (" ".join(record["title"].lower().split()), " ".join(record["author"].lower().split()))
+        if key not in seen:
+            seen.add(key)
+            unique.append(record)
+    return unique  
+
 def prepare_for_export(records):
     '''Return a new list with missing values replaced with Unknown'''
     prepared = []
@@ -71,8 +87,9 @@ def main():
         print('==== Open Library Search ====')
         print('1. Search by title')
         print('2. Search by author')
-        print('3. Exit')
-        choice = input('Choose an option (1-3): ').strip()
+        print('3. Export last results to CSV')
+        print('4. Exit')
+        choice = input('Choose an option (1-4): ').strip()
 
         if choice == '1':
             search_type = 'title'
@@ -84,8 +101,10 @@ def main():
                 continue
             timestamp = datetime.now().strftime('%Y-%m-%d_%H%M%S')
             filename = f'library_search_{timestamp}.csv'
-            export_to_csv(prepare_for_export(last_results), filename)
-            print(f'Exported {len(last_results)} books to {filename}')
+            valid_books = [book for book in last_results if is_valid(book)]
+            unique_books = remove_duplicates(valid_books)
+            export_to_csv(prepare_for_export(unique_books), filename)
+            print(f'Exported {len(unique_books)} books to {filename}')
             continue
         elif choice == '4':
             break
