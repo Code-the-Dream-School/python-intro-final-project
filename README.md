@@ -43,14 +43,10 @@ The CSV is saved as a library_search with the date and time.
 - **Sorted books**  — the list of books reports the longest books first. Books with page numbers unknown appear last with the word Unknown
 - **Export results to CSV** - after a search is complete, there is an option to export resutls to a CSV. CSV saved with date and time
 
-# Extension track
+## Extension track
 Data pipeline. Export the cleaned data to a well-structured CSV using csv.DictWriter
+**Sample output:** `library_search_2026-12-13_140009.csv` is an example export from a search for "giving tree."
 
-## Data Cleaning Decisions
-
-I exported four fields to the CSV: title, author, first published year, and book length (the median page count). These are the same fields the search tool shows on screen, and together they are enough to identify and compare books. The Open Library API has many other fields, but I left them out so the file stays simple.
-
-For missing values, I replaced empty data with the text "Unknown" instead of leaving a blank or using 0. A blank cell doesn't say whether the data is missing or was forgotten, and a 0 would make a book look like it has no pages and pull down any average. The word "Unknown" in a column where numbers are expected is clear for human reading, but if someone wanted to use my file in a program they wrote, they would have to account for it, because "Unknown" is not a number. 
 
 ## Data Cleaning Decisions
 
