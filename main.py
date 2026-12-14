@@ -1,6 +1,6 @@
-
 import requests
 import os
+import visualization
 
 url = "https://api.restcountries.com/countries/v5"
 
@@ -89,6 +89,7 @@ def country_menu(records):
         print("2. View all countries from maximum population to minimum population")
         print("3. Filter countries by region")
         print("4. Quit")
+        print("5. View population by region")
 
         choice = input("Enter your choice: ")
 
@@ -104,9 +105,12 @@ def country_menu(records):
         elif choice == "4":
             print("Goodbye! Thank you for exploring.")
             break
+        
+        elif choice == "5":
+            visualization.visualize_population(records)
 
         else:
-            print("Invalid choice. Please enter 1, 2, 3, or 4.")
+            print("Invalid choice. Please enter 1, 2, 3, 4, or 5.")
 
 def main():
     data = fetch_data(url, headers)
