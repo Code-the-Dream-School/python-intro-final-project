@@ -17,4 +17,5 @@ def visualize_population(countries):
     plt.xlabel("Region")
     plt.ylabel("Total Population (Millions)")
     plt.title("Total Population by Region")
+    plt.savefig("population_by_region.png")
     plt.show()
