@@ -52,4 +52,6 @@ The program asks the user which exploration route they'd like:
 
 ## Visualization
 
-The bar graph is a visual of the most populated region out of the following: Africa, Americas, Asia, Europe, Oceania, or Antarctic.The data shows the population of Africa, Americas, Asia, Europe, Oceania, and Antarctic in millions. I chose to use a bar chart because I wanted to compare numeric values across regional categories.
+I chose option A. The bar graph is a visual of the most populated region out of the following: Africa, Americas, Asia, Europe, Oceania, or Antarctic.The data shows the population of Africa, Americas, Asia, Europe, Oceania, and Antarctic in millions. I chose to use a bar chart because I wanted to compare numeric values across regional categories.
+
+Demo Link: https://www.loom.com/share/6e85e5191b7548158e5d36f2e29acdcb
