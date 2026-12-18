@@ -5,15 +5,16 @@
 # Code the Dream's repository instead. This workflow closes those pull
 # requests and leaves a comment with the steps to open it in the right place.
 #
-# Install: copy this file to .github/workflows/ in python-intro-homework and
-# python-intro-final-project. The same file works in both repositories.
+# Install: copy this file to .github/workflows/ in each repository listed in
+# the job's "if" below. The same file works in all of them. To add a
+# repository, add it to that list.
 #
 # It does NOT act on:
 #   - pull requests from a branch in this repository (staff work)
 #   - pull requests by owners, organization members, or collaborators
 #   - pull requests with the "allow" label (a maintainer can add it, then
 #     reopen the pull request, to let an outside contribution through)
-#   - any repository other than the two listed below, including students'
+#   - any repository other than the ones listed below, including students'
 #     forks, which receive a copy of this file
 #
 # Security: pull_request_target runs with write permission so it can comment
@@ -34,7 +35,10 @@ jobs:
   redirect:
     if: >-
       github.repository == 'Code-the-Dream-School/python-intro-homework' ||
-      github.repository == 'Code-the-Dream-School/python-intro-final-project'
+      github.repository == 'Code-the-Dream-School/python-intro-final-project' ||
+      github.repository == 'Code-the-Dream-School/python_homework' ||
+      github.repository == 'Code-the-Dream-School/python-for-data-analysis-homework' ||
+      github.repository == 'Code-the-Dream-School/python-for-data-analysis-final-project'
     runs-on: ubuntu-latest
     steps:
       - name: Close the pull request and explain how to open it in the student's fork
@@ -57,11 +61,13 @@ jobs:
             const forkName = pr.head.repo ? pr.head.repo.name : repoName;
             const forkUrl = pr.head.repo ? pr.head.repo.html_url : `https://github.com/${login}/${repoName}`;
             const branch = pr.head.ref;
+            // The branch the student targeted (usually main). Their fork has the same branch.
+            const baseBranch = pr.base.ref;
 
             const steps = [
               `1. Go to your fork: ${forkUrl}`,
               "2. Click **Pull requests**, and then click **New pull request**.",
-              `3. Change the **base repository** to \`${login}/${forkName}\`, and set **base** to \`main\`. GitHub chooses Code the Dream's repository by default, so you must change it.`,
+              `3. Change the **base repository** to \`${login}/${forkName}\`, and set **base** to \`${baseBranch}\`. GitHub chooses Code the Dream's repository by default, so you must change it.`,
               `4. Set **compare** to your branch, \`${branch}\`.`,
               "5. Click **Create pull request**."
             ].join("\n");
@@ -71,6 +77,8 @@ jobs:
               "Your work is safe. Nothing was deleted, and your branch is still in your fork.\n\n" +
               "## Open the pull request in your fork\n\n" + steps + "\n\n";
 
+            // Python Intro's final project submits a pull request link in Week 10 and a
+            // repository link in Week 11. Every other repository submits a pull request link.
             let submit;
             if (repoName === "python-intro-final-project") {
               submit =
